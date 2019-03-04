@@ -6,16 +6,17 @@ Create a list dialog for a user to select an item, then execute code with their 
 #### Syntax:
 * `Mode`: String - Always use `"init"`
 * `Arguments`: Array of String, Code and Array  
-&nbsp;&nbsp;&nbsp;&nbsp;0. `Items`: Array of Array, String and Number  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0. `Text Data`: Array of String and Array  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0. `Text`: String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. `Color`: Array of Number (Optional) - Default [1,1,1,1]    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. `Text Right Data`: Array of String and Array (Optional, same format as `Text Data`)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. `Picture Data`: Array of String and Array (Optional, same format as `Text Data`)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3. `Picture Right Data`: Array of String and Array (Optional, same format as `Text Data`)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4. `Tooltip`: String (Optional)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5. `Data`: String (Optional)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6. `Value`: Number (Optional)  
+&nbsp;&nbsp;&nbsp;&nbsp;0. `Items`: Array of Array  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Item Data`: Array of String and Array - Any number of arrays defining information used when creating list rows  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0. `Text Data`: Array of String and Array  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0. `Text`: String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. `Color`: Array of Number (Optional) - Default `[1,1,1,1]`    
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. `Text Right Data`: Array of String and Array (Optional, same format as `Text Data`)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. `Picture Data`: Array of String and Array (Optional, same format as `Text Data`)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3. `Picture Right Data`: Array of String and Array (Optional, same format as `Text Data`)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4. `Tooltip`: String (Optional)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5. `Data`: String (Optional)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6. `Value`: Number (Optional)  
 &nbsp;&nbsp;&nbsp;&nbsp;1. `Title`: String (Optional)  
 &nbsp;&nbsp;&nbsp;&nbsp;2. `Button Left Text`: String (Optional) - Default "Ok"  
 &nbsp;&nbsp;&nbsp;&nbsp;3. `Button Left Code`: Code (Optional)  
