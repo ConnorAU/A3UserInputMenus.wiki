@@ -11,9 +11,8 @@ Create a popup message for a user to accept or deny, then execute code based on 
 &nbsp;&nbsp;&nbsp;&nbsp;2. Button Left Text: String (Optional) - Default "Ok"  
 &nbsp;&nbsp;&nbsp;&nbsp;3. Button Left Code: Code (Optional)  
 &nbsp;&nbsp;&nbsp;&nbsp;4. Button Right Text: String (Optional) - Default "Cancel"  
-&nbsp;&nbsp;&nbsp;&nbsp;5. Button Right Code: Code (Optional)
-
-**Note:** If `Button Right Text` and `Button Right Code` remain as their default values (`""` and `{}` respectively), the option to cancel will be hidden.
+&nbsp;&nbsp;&nbsp;&nbsp;5. Button Right Code: Code (Optional)  
+&nbsp;&nbsp;&nbsp;&nbsp;**Note:** If `Button Right Text` and `Button Right Code` remain as their default values (`""` and `{}` respectively), the option to cancel will be disabled.
 
 #### Example 1:
 ```sqf
