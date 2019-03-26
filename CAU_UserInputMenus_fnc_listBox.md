@@ -3,27 +3,27 @@
 #### Description:
 Create a list dialog for a user to select an item, then execute code with their choice as the argument.
 
-#### Syntax:
-* `Mode`: String - Always use `"init"`
-* `Arguments`: Array of String, Code and Array  
-&nbsp;&nbsp;&nbsp;&nbsp;0. `Items`: Array of Array  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Item Data`: Array of String and Array - Any number of arrays defining information used when creating list rows  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0. `Text Data`: Array of String and Array  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0. `Text`: String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. `Color`: Array of Number (Optional) - Default `[1,1,1,1]`    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. `Text Right Data` (Optional, same format as `Text Data`)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. `Picture Data` (Optional, same format as `Text Data`)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3. `Picture Right Data` (Optional, same format as `Text Data`)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4. `Tooltip`: String (Optional)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5. `Data`: String (Optional)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6. `Value`: Number (Optional)  
-&nbsp;&nbsp;&nbsp;&nbsp;1. `Title`: String (Optional)  
-&nbsp;&nbsp;&nbsp;&nbsp;2. `Button Left Text`: String (Optional) - Default "Ok"  
-&nbsp;&nbsp;&nbsp;&nbsp;3. `Button Left Code`: Code (Optional)  
-&nbsp;&nbsp;&nbsp;&nbsp;4. `Button Right Text`: String (Optional) - Default "Cancel"  
-&nbsp;&nbsp;&nbsp;&nbsp;5. `Button Right Code`: Code (Optional)  
-&nbsp;&nbsp;&nbsp;&nbsp;**Note 1:** If `Button Right Text` and `Button Right Code` remain as their default values (`""` and `{}` respectively), the option to cancel will be disabled.  
-&nbsp;&nbsp;&nbsp;&nbsp;**Note 2:** Arguments provided to button code are: `[selected row index (Number),lbData (String),lbValue (Number)]`.
+#### Arguments:
+`Items`: Array of Array  
+&nbsp;&nbsp;&nbsp;&nbsp;`Item Data`: Array of String and Array - Any number of arrays defining information used when creating list rows  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0. `Text Data`: Array of String and Array  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0. `Text`: String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. `Color`: Array of Number (Optional) - Default `[1,1,1,1]`    
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. `Text Right Data` (Optional, same format as `Text Data`)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. `Picture Data` (Optional, same format as `Text Data`)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3. `Picture Right Data` (Optional, same format as `Text Data`)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4. `Tooltip`: String (Optional)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5. `Data`: String (Optional)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6. `Value`: Number (Optional)  
+`Title`: String (Optional)  
+`Button Clicked Code`: Code (Optional)    
+&nbsp;&nbsp;&nbsp;&nbsp;`Special Variables`:  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_confirmed`: Bool - `true` if user clicked confirm button, `false` if they clicked cancel button  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_index`: Number - Index of the selected row  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_data`: String - lbData of the selected row  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_value`: Number - lbValue of the selected row  
+`Button Confirm Text`: String (Optional) - Default "Ok"  
+`Button Cancel Text`: String (Optional) - Default "Cancel". If not defined, the cancel option will be disabled  
 
 #### Example 1:
 ```sqf
@@ -48,79 +48,74 @@ private _vehicles = [
 };
 
 [
-	"init",
-	[
-		_vehicles,
-		"Vehicle selection",
-		"", // reverts to default
-		{
-			params ["_index","_data","_value"];
-			hint format["_index: %1\n_data: %2\n_value: %3",_index,_data,_value];
-		},
-		"", // reverts to default
-		{
-			hint "No vehicle selected"
-		}
-	]
+	_vehicles,
+	"Vehicle selection",
+	{
+		systemchat format["_confirmed: %1",_confirmed];
+		systemchat format["_index: %1",_index];
+		systemchat format["_data: %1",_data];
+		systemchat format["_value: %1",_value];
+	},
+	"", // reverts to default
+	""  // reverts to default, disable cancel option
 ] call CAU_UserInputMenus_fnc_listbox;
 ```
 ![Example1.png](https://i.imgur.com/OFKDjdj.png)
 
 #### Example 2:
 ```sqf
-// Hides the option to cancel
+// Disable cancel option
 [
-	"init",
 	[
 		[
+			[localize "STR_WEST"],
+			[format["%1 active units",west countSide allPlayers]],
 			[
-				[localize "STR_WEST"],
-				[format["%1 active units",west countSide allPlayers]],
-				[
-					getText(configfile >> "RscDisplayMultiplayerSetup" >> "west"),
-					(configfile >> "RscDisplayMultiplayerSetup" >> "controls" >> "CA_B_West" >> "colorActive") call BIS_fnc_colorConfigToRGBA
-				],
-				[], 
-				localize "STR_WEST", "west", 1
+				getText(configfile >> "RscDisplayMultiplayerSetup" >> "west"),
+				(configfile >> "RscDisplayMultiplayerSetup" >> "controls" >> "CA_B_West" >> "colorActive") call BIS_fnc_colorConfigToRGBA
 			],
-			[
-				[localize "STR_EAST"],
-				[format["%1 active units",east countSide allPlayers]],
-				[
-					getText(configfile >> "RscDisplayMultiplayerSetup" >> "east"),
-					(configfile >> "RscDisplayMultiplayerSetup" >> "controls" >> "CA_B_East" >> "colorActive") call BIS_fnc_colorConfigToRGBA
-				],
-				[], 
-				localize "STR_EAST", "east", 0
-			],
-			[
-				[localize "STR_GUERRILA"],
-				[format["%1 active units",independent countSide allPlayers]],
-				[
-					getText(configfile >> "RscDisplayMultiplayerSetup" >> "guer"),
-					(configfile >> "RscDisplayMultiplayerSetup" >> "controls" >> "CA_B_Guerrila" >> "colorActive") call BIS_fnc_colorConfigToRGBA
-				],
-				[], 
-				localize "STR_GUERRILA", "independent", 2
-			],
-			[
-				[localize "STR_CIVILIAN"],
-				[format["%1 active units",civilian countSide allPlayers]],
-				[
-					getText(configfile >> "RscDisplayMultiplayerSetup" >> "civl"),
-					(configfile >> "RscDisplayMultiplayerSetup" >> "controls" >> "CA_B_Civilian" >> "colorActive") call BIS_fnc_colorConfigToRGBA
-				],
-				[], 
-				localize "STR_CIVILIAN", "civilian", 3
-			]
+			[], 
+			localize "STR_WEST", "west", 1
 		],
-		"Faction Selection",
-		"Confirm",
-		{
-			params ["_index","_data","_value"];
-			hint format["_index: %1\n_data: %2\n_value: %3",_index,_data,_value];
-		}
-	]
+		[
+			[localize "STR_EAST"],
+			[format["%1 active units",east countSide allPlayers]],
+			[
+				getText(configfile >> "RscDisplayMultiplayerSetup" >> "east"),
+				(configfile >> "RscDisplayMultiplayerSetup" >> "controls" >> "CA_B_East" >> "colorActive") call BIS_fnc_colorConfigToRGBA
+			],
+			[], 
+			localize "STR_EAST", "east", 0
+		],
+		[
+			[localize "STR_GUERRILA"],
+			[format["%1 active units",independent countSide allPlayers]],
+			[
+				getText(configfile >> "RscDisplayMultiplayerSetup" >> "guer"),
+				(configfile >> "RscDisplayMultiplayerSetup" >> "controls" >> "CA_B_Guerrila" >> "colorActive") call BIS_fnc_colorConfigToRGBA
+			],
+			[], 
+			localize "STR_GUERRILA", "independent", 2
+		],
+		[
+			[localize "STR_CIVILIAN"],
+			[format["%1 active units",civilian countSide allPlayers]],
+			[
+				getText(configfile >> "RscDisplayMultiplayerSetup" >> "civl"),
+				(configfile >> "RscDisplayMultiplayerSetup" >> "controls" >> "CA_B_Civilian" >> "colorActive") call BIS_fnc_colorConfigToRGBA
+			],
+			[], 
+			localize "STR_CIVILIAN", "civilian", 3
+		]
+	],
+	"Faction Selection", 
+	{
+		systemchat format["_confirmed: %1",_confirmed];
+		systemchat format["_index: %1",_index];
+		systemchat format["_data: %1",_data];
+		systemchat format["_value: %1",_value];
+	},
+	"Confirm"
 ] call CAU_UserInputMenus_fnc_listbox;
 ```
 ![Example2.png](https://i.imgur.com/0KaETF2.png)

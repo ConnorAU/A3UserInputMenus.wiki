@@ -3,46 +3,39 @@
 #### Description:
 Create a popup message for a user to accept or deny, then execute code based on their decision.
 
-#### Syntax:
-* `Mode`: String - Always use `"init"`
-* `Arguments`: Array of String and Code  
-&nbsp;&nbsp;&nbsp;&nbsp;0. `Text`: String - Used as structured text  
-&nbsp;&nbsp;&nbsp;&nbsp;1. `Title`: String (Optional)  
-&nbsp;&nbsp;&nbsp;&nbsp;2. `Button Left Text`: String (Optional) - Default "Ok"  
-&nbsp;&nbsp;&nbsp;&nbsp;3. `Button Left Code`: Code (Optional)  
-&nbsp;&nbsp;&nbsp;&nbsp;4. `Button Right Text`: String (Optional) - Default "Cancel"  
-&nbsp;&nbsp;&nbsp;&nbsp;5. `Button Right Code`: Code (Optional)  
-&nbsp;&nbsp;&nbsp;&nbsp;**Note:** If `Button Right Text` and `Button Right Code` remain as their default values (`""` and `{}` respectively), the option to cancel will be disabled.
+#### Arguments:
+`Text`: String - Used as structured text  
+`Title`: String (Optional)  
+`Button Clicked Code`: Code (Optional)  
+&nbsp;&nbsp;&nbsp;&nbsp;`Special Variable`:  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_confirmed`: Bool - `true` if user clicked confirm button, `false` if they clicked cancel button  
+`Button Confirm Text`: String (Optional) - Default "Ok"  
+`Button Cancel Text`: String (Optional) - Default "Cancel". If not defined, the cancel option will be disabled  
 
 #### Example 1:
 ```sqf
 [
-	"init",
-	[
-		"Do you accept these terms and conditions?",
-		"Agreement",
-		"", // reverts to default
-		{
+	"Do you accept these terms and conditions?",
+	"Agreement",
+	{
+		if _confirmed then {
 			systemchat "You accepted the T&C's";
-		},
-		"", // reverts to default
-		{
+		} else {
 			systemchat "You rejected the T&C's";
-		}
-	]
+		};
+	},
+	"", // reverts to default
+	""  // reverts to default, disable cancel option
 ] call CAU_UserInputMenus_fnc_guiMessage;
 ```
-![Example1.png](https://i.imgur.com/gqnMefe.png)
+![Example1.png](https://i.imgur.com/miHLplp.png)
 
 #### Example 2:
 ```sqf
-// Hides the option to cancel, executes no additional code on confirmation
+// Disable cancel option, executes no additional code on confirmation
 [
-	"init",
-	[
-		"You are entering a restricted zone!",
-		"Warning:"
-	]
+	"You are entering a restricted zone!",
+	"Warning:"
 ] call CAU_UserInputMenus_fnc_guiMessage;
 ```
-![Example2.png](https://i.imgur.com/TOE19oQ.png)
+![Example2.png](https://i.imgur.com/gb02paG.png)
