@@ -11,6 +11,8 @@ Create a popup message for a user to accept or deny, then execute code based on 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_confirmed`: Bool - `true` if user clicked confirm button, `false` if they clicked cancel button  
 `Button Confirm Text`: String (Optional) - Default "Ok"  
 `Button Cancel Text`: String (Optional) - Default "Cancel". If not defined, the cancel option will be disabled  
+`Parent Display`: Display (Optional) - Used when you need to force the dialog to open on top of a display  
+
 
 #### Example 1:
 ```sqf

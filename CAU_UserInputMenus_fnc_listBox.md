@@ -24,6 +24,7 @@ Create a list dialog for a user to select an item, then execute code with their 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_value`: Number - lbValue of the selected row  
 `Button Confirm Text`: String (Optional) - Default "Ok"  
 `Button Cancel Text`: String (Optional) - Default "Cancel". If not defined, the cancel option will be disabled  
+`Parent Display`: Display (Optional) - Used when you need to force the dialog to open on top of a display  
 
 #### Example 1:
 ```sqf

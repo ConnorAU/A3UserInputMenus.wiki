@@ -12,6 +12,8 @@ Create a text dialog for a user to provide text input, then execute code with th
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_text`: String - Contents of the text input control  
 `Button Confirm Text`: String (Optional) - Default "Ok"  
 `Button Cancel Text`: String (Optional) - Default "Cancel". If not defined, the cancel option will be disabled  
+`Parent Display`: Display (Optional) - Used when you need to force the dialog to open on top of a display  
+
 
 #### Example 1:
 ```sqf
