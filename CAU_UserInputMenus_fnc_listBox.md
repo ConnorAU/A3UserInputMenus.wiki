@@ -8,15 +8,16 @@ Create a list dialog for a user to select an item, then execute code with their 
 &nbsp;&nbsp;&nbsp;&nbsp;`Item Data`: Array of String and Array - Any number of arrays defining information used when creating list rows  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0. `Text Data`: Array of String and Array  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0. `Text`: String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. `Color`: Array of Number (Optional) - Default `[1,1,1,1]`    
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. `Color`: Array of Number (Optional) - Default `[1,1,1,1]`  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. `Text Right Data` (Optional, same format as `Text Data`)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. `Picture Data` (Optional, same format as `Text Data`)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3. `Picture Right Data` (Optional, same format as `Text Data`)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4. `Tooltip`: String (Optional)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5. `Data`: String (Optional)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6. `Value`: Number (Optional)  
+`Start Index`: Number (Optional) - Default 0. List row index selected when the display opens  
 `Title`: String (Optional)  
-`Button Clicked Code`: Code (Optional)    
+`Button Clicked Code`: Code (Optional)  
 &nbsp;&nbsp;&nbsp;&nbsp;`Special Variables`:  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_confirmed`: Bool - `true` if user clicked confirm button, `false` if they clicked cancel button  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_index`: Number - Index of the selected row  
@@ -49,7 +50,7 @@ private _vehicles = [
 };
 
 [
-	_vehicles,
+	_vehicles,4, // Selects the quadbike by default
 	"Vehicle selection",
 	{
 		systemchat format["_confirmed: %1",_confirmed];
@@ -109,7 +110,7 @@ private _vehicles = [
 			localize "STR_CIVILIAN", "civilian", 3
 		]
 	],
-	"Faction Selection", 
+	0,"Faction Selection", 
 	{
 		systemchat format["_confirmed: %1",_confirmed];
 		systemchat format["_index: %1",_index];
