@@ -4,13 +4,14 @@
 Create a slider dialog for a user to select a value within a range, then execute code with their selected value as the argument.
 
 #### Arguments:
-`Range`: Array of Number  
-&nbsp;&nbsp;&nbsp;&nbsp;0. `Minimum`: Number - Minimum slider value  
-&nbsp;&nbsp;&nbsp;&nbsp;1. `Maximum`: Number - Maximum slider value  
-`Position`: Number (Optional) - Starting value between the min and max range  
-`Speed`: Array of Number (Optional)  
-&nbsp;&nbsp;&nbsp;&nbsp;0. `Line`: Number - Value to move when clicking the outer arrows  
-&nbsp;&nbsp;&nbsp;&nbsp;1. `Page`: Number - Value to move when clicking inside the slider bar  
+`Parameters` : Array - Data applied to the display when created  
+&nbsp;&nbsp;&nbsp;&nbsp;0. `Range`: Array  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0. `Minimum`: Number - Minimum slider value  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. `Maximum`: Number - Maximum slider value  
+&nbsp;&nbsp;&nbsp;&nbsp;1. `Position`: Number (Optional) - Starting value between the min and max range  
+&nbsp;&nbsp;&nbsp;&nbsp;2. `Speed`: Array (Optional)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0. `Line`: Number - Value to move when clicking the outer arrows  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. `Page`: Number - Value to move when clicking inside the slider bar  
 `Title`: String (Optional)  
 `Format Code`: Code (Optional) - Default {_position}. Used to format the value output displayed in the title bar  
 &nbsp;&nbsp;&nbsp;&nbsp;`Special Variable`:  
@@ -23,13 +24,14 @@ Create a slider dialog for a user to select a value within a range, then execute
 `Button Cancel Text`: String (Optional) - Default "Cancel". If not defined, the cancel option will be disabled  
 `Parent Display`: Display (Optional) - Used when you need to force the dialog to open on top of a display  
 
-
 #### Example 1:
 ```sqf
 [
-    [1,60],
-    30,
-    [1,1],
+    [
+        [1,60],
+        30,
+        [1,1]
+    ],
     "Set charge timer",
     {format["%1 seconds",round _position]},
     {
@@ -49,9 +51,11 @@ Create a slider dialog for a user to select a value within a range, then execute
 ```sqf
 // Disable cancel option
 [
-    [1,10],
-    5,
-    [1,1],
+    [
+        [1,10],
+        5,
+        [1,1]
+    ],
     "Rate your experience",
     {format["%1 out of 10",round _position]},
     {

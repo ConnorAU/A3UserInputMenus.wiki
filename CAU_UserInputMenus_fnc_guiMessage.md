@@ -4,7 +4,8 @@
 Create a popup message for a user to accept or deny, then execute code based on their decision.
 
 #### Arguments:
-`Text`: String - Used as structured text  
+`Parameters` : Array - Data applied to the display when created  
+&nbsp;&nbsp;&nbsp;&nbsp;0. `Text`: String - Used as structured text  
 `Title`: String (Optional)  
 `Button Clicked Code`: Code (Optional)  
 &nbsp;&nbsp;&nbsp;&nbsp;`Special Variable`:  
@@ -13,11 +14,10 @@ Create a popup message for a user to accept or deny, then execute code based on 
 `Button Cancel Text`: String (Optional) - Default "Cancel". If not defined, the cancel option will be disabled  
 `Parent Display`: Display (Optional) - Used when you need to force the dialog to open on top of a display  
 
-
 #### Example 1:
 ```sqf
 [
-	"Do you accept these terms and conditions?",
+	["Do you accept these terms and conditions?"],
 	"Agreement",
 	{
 		if _confirmed then {
@@ -36,7 +36,7 @@ Create a popup message for a user to accept or deny, then execute code based on 
 ```sqf
 // Disable cancel option, executes no additional code on confirmation
 [
-	"You are entering a restricted zone!",
+	["You are entering a restricted zone!"],
 	"Warning:"
 ] call CAU_UserInputMenus_fnc_guiMessage;
 ```

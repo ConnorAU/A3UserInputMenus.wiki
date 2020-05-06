@@ -4,8 +4,9 @@
 Create a text dialog for a user to provide text input, then execute code with their text input as the argument.
 
 #### Arguments:
-`Multiline`: Bool (Optional, default: false) - Single or Multiline dialog  
-`Start Text`: String (Optional) - Text printed to the edit control when the display opens  
+`Parameters` : Array - Data applied to the display when created  
+&nbsp;&nbsp;&nbsp;&nbsp;0. `Multiline`: Bool (Optional, default: false) - Single or Multiline dialog  
+&nbsp;&nbsp;&nbsp;&nbsp;1. `Start Text`: String (Optional) - Text printed to the edit control when the display opens  
 `Title`: String (Optional)  
 `Button Clicked Code`: Code (Optional)  
 &nbsp;&nbsp;&nbsp;&nbsp;`Special Variables`:  
@@ -18,7 +19,7 @@ Create a text dialog for a user to provide text input, then execute code with th
 #### Example 1:
 ```sqf
 [
-    true,"",
+    [true,""],
     "Send alert to all players",
     {
         if _confirmed then {
@@ -37,7 +38,7 @@ Create a text dialog for a user to provide text input, then execute code with th
 ```sqf
 // Disable cancel option
 [
-    false,"",
+    [false,""],
     "Name a flavour of ice-cream",
     {
         systemchat format["Submitted flavour: %1",_text];

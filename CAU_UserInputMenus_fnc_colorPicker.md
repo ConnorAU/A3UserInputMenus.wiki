@@ -4,23 +4,23 @@
 Create a color picker dialog where the user can select a color using RGBA1, RGBA256, HTML and the grid selector, then execute code with their selected color as the argument.
 
 #### Arguments:
-`Color`: String or Array - Defines the selected color when the display opens. Accepts RGBA1 and RGBA256 color array and HTML string formats. Defaults to profile color  
+`Parameters` : Array - Data applied to the display when created  
+&nbsp;&nbsp;&nbsp;&nbsp;0. `Color`: String or Array - Defines the selected color when the display opens. Accepts RGBA1 and RGBA256 color array and HTML string formats. Defaults to profile color  
 `Title`: String (Optional)  
 `Button Clicked Code`: Code (Optional)  
 &nbsp;&nbsp;&nbsp;&nbsp;`Special Variables`:  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_confirmed`: Bool - `true` if user clicked confirm button, `false` if they clicked cancel button  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_colorRGBA1`: Array - Selected color in RGBA1 format (eg: `[1,0,0,0.5]`)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_colorRGBA256`: Array - Selected color in RGBA256 format (eg: `[255,0,0,128]`)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_colorHTML`: String - Selected color in HTML format (eg: `"#80FF0000"`)   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_colorHTML`: String - Selected color in HTML format (eg: `"#80FF0000"`)  
 `Button Confirm Text`: String (Optional) - Default "Ok"  
 `Button Cancel Text`: String (Optional) - Default "Cancel". If not defined, the cancel option will be disabled  
 `Parent Display`: Display (Optional) - Used when you need to force the dialog to open on top of a display  
 
-
 #### Example 1:
 ```sqf
 [
-    [1,0,0,1],
+    [[1,0,0,1]],
     "Please select a color",
     {
         if _confirmed then {
@@ -37,7 +37,7 @@ Create a color picker dialog where the user can select a color using RGBA1, RGBA
 ```sqf
 // Disable cancel option
 [
-    "#00C7A5",
+    ["#00C7A5"],
     "Please select a color",
     {
         if _confirmed then {
