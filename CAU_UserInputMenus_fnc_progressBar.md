@@ -23,7 +23,7 @@ Create a progress bar display/overlay to show action progress with the option to
 	[
 		10,"a3\ui_f\data\gui\cfg\notifications\tridentenemy_ca.paa",
 		false, // Clickable mode
-        stance player,
+		stance player,
 		{stance player == _this}, // Abort if player changes stance
 		{systemchat format["onProgress %1",diag_tickTime]}
 	],
@@ -40,7 +40,7 @@ Create a progress bar display/overlay to show action progress with the option to
 	[
 		10,"a3\ui_f\data\gui\cfg\notifications\tridentenemy_ca.paa",
 		true, // Overlay mode
-        stance player,
+		stance player,
 		{stance player == _this}, // Abort if player changes stance
 		{systemchat format["onProgress %1",diag_tickTime]}
 	],
