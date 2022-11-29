@@ -7,7 +7,8 @@ Create a color picker dialog where the user can select a color using RGBA1, RGBA
 `Parameters` : Array - Data applied to the display when created  
 &nbsp;&nbsp;&nbsp;&nbsp;0. `Color`: String or Array - Defines the selected color when the display opens. Accepts RGBA1 and RGBA256 color array and HTML string formats. Defaults to profile color  
 `Title`: String (Optional)  
-`Button Clicked Code`: Code (Optional)  
+`Button Clicked Code`: Code OR Array (Optional)  
+&nbsp;&nbsp;&nbsp;&nbsp;If Array, format is `[Code,Any]` where `Any` is arguments provided as `_this`  
 &nbsp;&nbsp;&nbsp;&nbsp;`Special Variables`:  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_confirmed`: Bool - `true` if user clicked confirm button, `false` if they clicked cancel button  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_colorRGBA1`: Array - Selected color in RGBA1 format (eg: `[1,0,0,0.5]`)  

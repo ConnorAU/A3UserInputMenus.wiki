@@ -7,7 +7,8 @@ Create a popup message for a user to accept or deny, then execute code based on 
 `Parameters` : Array - Data applied to the display when created  
 &nbsp;&nbsp;&nbsp;&nbsp;0. `Text`: String - Used as structured text  
 `Title`: String (Optional)  
-`Button Clicked Code`: Code (Optional)  
+`Button Clicked Code`: Code OR Array (Optional)  
+&nbsp;&nbsp;&nbsp;&nbsp;If Array, format is `[Code,Any]` where `Any` is arguments provided as `_this`  
 &nbsp;&nbsp;&nbsp;&nbsp;`Special Variable`:  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_confirmed`: Bool - `true` if user clicked confirm button, `false` if they clicked cancel button  
 `Button Confirm Text`: String (Optional) - Default "Ok"  

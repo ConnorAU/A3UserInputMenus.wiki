@@ -8,7 +8,8 @@ Create a text dialog for a user to provide text input, then execute code with th
 &nbsp;&nbsp;&nbsp;&nbsp;0. `Multiline`: Bool (Optional, default: false) - Single or Multiline dialog  
 &nbsp;&nbsp;&nbsp;&nbsp;1. `Start Text`: String (Optional) - Text printed to the edit control when the display opens  
 `Title`: String (Optional)  
-`Button Clicked Code`: Code (Optional)  
+`Button Clicked Code`: Code OR Array (Optional)  
+&nbsp;&nbsp;&nbsp;&nbsp;If Array, format is `[Code,Any]` where `Any` is arguments provided as `_this`  
 &nbsp;&nbsp;&nbsp;&nbsp;`Special Variables`:  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_confirmed`: Bool - `true` if user clicked confirm button, `false` if they clicked cancel button  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_text`: String - Contents of the text input control  

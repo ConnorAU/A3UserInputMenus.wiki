@@ -16,10 +16,11 @@ Create a slider dialog for a user to select a value within a range, then execute
 `Format Code`: Code (Optional) - Default {_position}. Used to format the value output displayed in the title bar  
 &nbsp;&nbsp;&nbsp;&nbsp;`Special Variable`:  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_position`: Number - Position of the slider  
-`Button Clicked Code`: Code (Optional)  
+`Button Clicked Code`: Code OR Array (Optional)  
+&nbsp;&nbsp;&nbsp;&nbsp;If Array, format is `[Code,Any]` where `Any` is arguments provided as `_this`  
 &nbsp;&nbsp;&nbsp;&nbsp;`Special Variables`:  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_confirmed`: Bool - `true` if user clicked confirm button, `false` if they clicked cancel button  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_position`: Number - Position of the slider   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_position`: Number - Position of the slider  
 `Button Confirm Text`: String (Optional) - Default "Ok"  
 `Button Cancel Text`: String (Optional) - Default "Cancel". If not defined, the cancel option will be disabled  
 `Parent Display`: Display (Optional) - Used when you need to force the dialog to open on top of a display  

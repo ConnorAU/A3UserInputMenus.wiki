@@ -12,7 +12,8 @@ Create a progress bar display/overlay to show action progress with the option to
 &nbsp;&nbsp;&nbsp;&nbsp;4. `Condition`: Code (Optional) - Condition to keep the progress bar alive. Return false to abort.  
 &nbsp;&nbsp;&nbsp;&nbsp;5. `onProgress`: Code (Optional) - Code to execute on every progress iteration (every frame)  
 `Title`: String (Optional) - Default: `"Progress"`  
-`Code`: Code (Optional) - Executed when the progress bar closes  
+`Code`: Code OR Array (Optional) - Executed when the progress bar closes  
+&nbsp;&nbsp;&nbsp;&nbsp;If Array, format is `[Code,Any]` where `Any` is arguments provided as `_this`  
 &nbsp;&nbsp;&nbsp;&nbsp;`Special Variables`:  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_completed`: Bool - `true` if the progress bar reached 100%, `false` if it was aborted or interrupted  
 `Parent Display`: Display (Optional) - Default: `Display 46`. Defines which display the progress bar will be created on. If overlay is `false`, the progress bar will use a sub-display created on the defined display.  

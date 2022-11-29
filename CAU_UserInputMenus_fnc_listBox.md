@@ -19,7 +19,8 @@ Create a list dialog for a user to select an item, then execute code with their 
 &nbsp;&nbsp;&nbsp;&nbsp;1. `Start Index`: Number (Optional) - Default 0. List row index selected when the display opens  
 &nbsp;&nbsp;&nbsp;&nbsp;2. `Multi Select`: Bool (Optional) - Default false. Enables selecting multiple list entries  
 `Title`: String (Optional)  
-`Button Clicked Code`: Code (Optional)  
+`Button Clicked Code`: Code OR Array (Optional)  
+&nbsp;&nbsp;&nbsp;&nbsp;If Array, format is `[Code,Any]` where `Any` is arguments provided as `_this`  
 &nbsp;&nbsp;&nbsp;&nbsp;`Special Variables`:  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_confirmed`: Bool - `true` if user clicked confirm button, `false` if they clicked cancel button  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`_index`: Number - Index of the selected row (Array of numbers when multi select is enabled)  
